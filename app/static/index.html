@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loudness Detector</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <div class="panel controls">
+          <div class="title-row">
+            <div>
+              <p class="eyebrow">YouTube Audio Analysis</p>
+            </div>
+            <span class="status-pill" id="statusPill">Ready</span>
+          </div>
+
+          <form id="analyzeForm">
+            <label class="field">
+              <span>YouTube リンク</span>
+              <input
+                id="url"
+                name="url"
+                type="url"
+                placeholder="https://www.youtube.com/watch?v=..."
+                autocomplete="off"
+                required
+              />
+            </label>
+
+            <div class="grid">
+              <label class="field">
+                <span>音量の閾値</span>
+                <input
+                  id="threshold"
+                  name="threshold"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="0.10"
+                  value="0.10"
+                />
+              </label>
+
+              <label class="field">
+                <span>Window 秒</span>
+                <input
+                  id="window"
+                  name="window"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="0.5"
+                  value="0.5"
+                />
+              </label>
+            </div>
+
+            <section class="threshold-guide" aria-label="音量の閾値の目安">
+              <div class="guide-head">
+                <span>閾値の目安</span>
+                <strong>0.10 = 普通より少し大きい声の候補</strong>
+              </div>
+              <dl>
+                <div>
+                  <dt>0.05</dt>
+                  <dd>普通の会話も広めに拾う</dd>
+                </div>
+                <div>
+                  <dt>0.08</dt>
+                  <dd>やや大きい声を拾いやすい</dd>
+                </div>
+                <div>
+                  <dt>0.10</dt>
+                  <dd>おすすめ初期値</dd>
+                </div>
+                <div>
+                  <dt>0.12</dt>
+                  <dd>少し強めの発話に絞る</dd>
+                </div>
+                <div>
+                  <dt>0.15</dt>
+                  <dd>大きい声・笑い声寄り</dd>
+                </div>
+              </dl>
+              <p>動画の音量調整や録音環境で変わるため、迷ったら 0.08 / 0.10 / 0.12 を試してください。</p>
+            </section>
+
+            <details>
+              <summary>詳細設定</summary>
+              <div class="grid advanced-grid">
+                <label class="field">
+                  <span>Min duration</span>
+                  <input id="minDuration" name="minDuration" type="number" min="0" step="0.1" value="1.0" />
+                </label>
+
+                <label class="field">
+                  <span>Merge gap</span>
+                  <input id="mergeGap" name="mergeGap" type="number" min="0" step="0.1" value="0.5" />
+                </label>
+              </div>
+            </details>
+
+            <button id="submitButton" type="submit">解析</button>
+          </form>
+        </div>
+
+        <div class="panel results">
+          <div class="results-head">
+            <div>
+              <p class="eyebrow">Detected Segments</p>
+              <h2 id="resultTitle">未解析</h2>
+            </div>
+            <button id="downloadButton" class="secondary" type="button" disabled>JSON 保存</button>
+          </div>
+
+          <div id="message" class="message"></div>
+          <ol id="segments" class="segments"></ol>
+          <pre id="jsonPreview" class="json-preview">{}</pre>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
